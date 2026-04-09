@@ -1,0 +1,578 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Motos Elétricas • Potência, Velocidade e Futuro</title>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&amp;family=Space+Grotesk:wght@500;600&amp;display=swap');
+
+        :root {
+            --primary: #00ff9d;
+            --dark: #0a0a0a;
+            --gray: #1f1f1f;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Inter', sans-serif;
+            background: var(--dark);
+            color: #fff;
+            line-height: 1.6;
+        }
+
+        header {
+            background: linear-gradient(135deg, #111 0%, #1a1a1a 100%);
+            padding: 1rem 0;
+            position: sticky;
+            top: 0;
+            z-index: 100;
+            border-bottom: 3px solid var(--primary);
+        }
+
+        nav {
+            max-width: 1280px;
+            margin: 0 auto;
+            padding: 0 2rem;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+        }
+
+        .logo {
+            font-family: 'Space Grotesk', sans-serif;
+            font-size: 2rem;
+            font-weight: 600;
+            color: var(--primary);
+            text-decoration: none;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .logo::before {
+            content: '⚡';
+            font-size: 2.2rem;
+        }
+
+        .nav-links {
+            display: flex;
+            gap: 2rem;
+            list-style: none;
+        }
+
+        .nav-links a {
+            color: #fff;
+            text-decoration: none;
+            font-weight: 500;
+            transition: color 0.3s;
+        }
+
+        .nav-links a:hover {
+            color: var(--primary);
+        }
+
+        .hero {
+            max-width: 1280px;
+            margin: 0 auto;
+            padding: 6rem 2rem 4rem;
+            display: flex;
+            align-items: center;
+            gap: 4rem;
+            background: linear-gradient(90deg, #111 0%, #1a1a1a 100%);
+        }
+
+        .hero-content {
+            flex: 1;
+        }
+
+        .hero h1 {
+            font-family: 'Space Grotesk', sans-serif;
+            font-size: 4.5rem;
+            line-height: 1.1;
+            margin-bottom: 1rem;
+        }
+
+        .hero .highlight {
+            color: var(--primary);
+        }
+
+        .hero p {
+            font-size: 1.4rem;
+            max-width: 500px;
+            margin-bottom: 2rem;
+            opacity: 0.9;
+        }
+
+        .cta-button {
+            display: inline-flex;
+            align-items: center;
+            background: var(--primary);
+            color: #000;
+            padding: 1rem 2rem;
+            border-radius: 9999px;
+            font-weight: 600;
+            text-decoration: none;
+            font-size: 1.1rem;
+            transition: all 0.3s;
+            box-shadow: 0 0 30px rgba(0, 255, 157, 0.4);
+        }
+
+        .cta-button:hover {
+            transform: translateY(-4px);
+            box-shadow: 0 0 40px rgba(0, 255, 157, 0.6);
+        }
+
+        .hero-visual {
+            flex: 1;
+            text-align: center;
+            position: relative;
+        }
+
+        .hero-visual::before {
+            content: '';
+            position: absolute;
+            width: 420px;
+            height: 420px;
+            background: radial-gradient(circle, rgba(0,255,157,0.15) 0%, transparent 70%);
+            border-radius: 50%;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            z-index: -1;
+            animation: pulse 4s infinite ease-in-out;
+        }
+
+        .bike-placeholder {
+            font-size: 18rem;
+            line-height: 1;
+            filter: drop-shadow(0 0 60px var(--primary));
+            animation: float 3s infinite ease-in-out;
+        }
+
+        section {
+            max-width: 1280px;
+            margin: 0 auto;
+            padding: 5rem 2rem;
+        }
+
+        h2 {
+            font-family: 'Space Grotesk', sans-serif;
+            font-size: 3rem;
+            margin-bottom: 2rem;
+            text-align: center;
+            position: relative;
+        }
+
+        h2::after {
+            content: '';
+            width: 80px;
+            height: 4px;
+            background: var(--primary);
+            position: absolute;
+            bottom: -10px;
+            left: 50%;
+            transform: translateX(-50%);
+        }
+
+        .grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(340px, 1fr));
+            gap: 2rem;
+        }
+
+        .card {
+            background: var(--gray);
+            border-radius: 20px;
+            padding: 2rem;
+            transition: all 0.4s;
+            border: 2px solid transparent;
+        }
+
+        .card:hover {
+            transform: translateY(-10px);
+            border-color: var(--primary);
+            box-shadow: 0 20px 40px rgba(0, 255, 157, 0.2);
+        }
+
+        .card h3 {
+            font-size: 1.6rem;
+            margin-bottom: 1rem;
+            color: var(--primary);
+        }
+
+        .history-timeline {
+            display: flex;
+            flex-direction: column;
+            gap: 3rem;
+            position: relative;
+        }
+
+        .history-timeline::before {
+            content: '';
+            position: absolute;
+            left: 30px;
+            top: 0;
+            bottom: 0;
+            width: 6px;
+            background: linear-gradient(to bottom, transparent, var(--primary), transparent);
+        }
+
+        .timeline-item {
+            display: flex;
+            gap: 2rem;
+            position: relative;
+        }
+
+        .timeline-dot {
+            width: 70px;
+            height: 70px;
+            background: #111;
+            border: 4px solid var(--primary);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.8rem;
+            flex-shrink: 0;
+            z-index: 1;
+        }
+
+        .types {
+            background: #111;
+        }
+
+        .type-card {
+            text-align: center;
+            padding: 2rem 1rem;
+        }
+
+        .type-card .icon {
+            font-size: 4rem;
+            margin-bottom: 1rem;
+            display: block;
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            background: var(--gray);
+            border-radius: 16px;
+            overflow: hidden;
+        }
+
+        th, td {
+            padding: 1.2rem 1.5rem;
+            text-align: left;
+            border-bottom: 1px solid #333;
+        }
+
+        th {
+            background: #1a1a1a;
+            color: var(--primary);
+        }
+
+        tr:last-child td {
+            border-bottom: none;
+        }
+
+        .models-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 2rem;
+        }
+
+        .model {
+            background: var(--gray);
+            border-radius: 20px;
+            overflow: hidden;
+        }
+
+        .model-header {
+            background: linear-gradient(90deg, #222, #333);
+            padding: 1rem;
+            text-align: center;
+            font-weight: 600;
+        }
+
+        .model-body {
+            padding: 1.5rem;
+        }
+
+        .spec {
+            display: flex;
+            justify-content: space-between;
+            margin: 12px 0;
+            font-size: 1.1rem;
+        }
+
+        .spec-value {
+            color: var(--primary);
+            font-weight: 600;
+        }
+
+        footer {
+            background: #111;
+            padding: 3rem 2rem;
+            text-align: center;
+            font-size: 1.1rem;
+            border-top: 3px solid var(--primary);
+        }
+
+        @keyframes pulse {
+            0%, 100% { opacity: 0.6; }
+            50% { opacity: 1; }
+        }
+
+        @keyframes float {
+            0%, 100% { transform: translateY(0); }
+            50% { transform: translateY(-30px); }
+        }
+
+        @media (max-width: 768px) {
+            .hero h1 {
+                font-size: 3rem;
+            }
+            .hero {
+                flex-direction: column;
+                text-align: center;
+                padding: 4rem 1rem;
+            }
+            .nav-links {
+                display: none;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- NAV -->
+    <header>
+        <nav>
+            <a href="#" class="logo">ELECTRO<span style="color:#fff;">MOTO</span></a>
+            <ul class="nav-links">
+                <li><a href="#historia">História</a></li>
+                <li><a href="#tipos">Tipos</a></li>
+                <li><a href="#desempenho">Potência &amp; Velocidade</a></li>
+                <li><a href="#modelos">Modelos</a></li>
+            </ul>
+        </nav>
+    </header>
+
+    <!-- HERO -->
+    <div class="hero">
+        <div class="hero-content">
+            <h1>Motos <span class="highlight">ELÉTRICAS</span><br>Potência pura.<br>Zero emissão.</h1>
+            <p>Descubra a revolução sobre duas rodas: história, tipos, potência, velocidade máxima e os modelos mais incríveis do mundo.</p>
+            <a href="#desempenho" class="cta-button">VER POTÊNCIA E TOP SPEED →</a>
+            <p style="margin-top: 2rem; font-size: 1rem; opacity: 0.7;">⚡ Instant torque • 🚀 Aceleração brutal • 🌍 100% elétrico</p>
+        </div>
+        <div class="hero-visual">
+            <div class="bike-placeholder">🏍️</div>
+            <p style="position: absolute; bottom: 40px; left: 50%; transform: translateX(-50%); background: rgba(0,0,0,0.7); padding: 8px 20px; border-radius: 50px; white-space: nowrap; font-weight: 600; font-size: 1.1rem;">
+                ⚡ Até 350 km/h • 0-100 km/h em &lt; 3s
+            </p>
+        </div>
+    </div>
+
+    <!-- HISTÓRIA -->
+    <section id="historia">
+        <h2>A História das Motos Elétricas</h2>
+        <div class="history-timeline">
+            
+            <div class="timeline-item">
+                <div class="timeline-dot">1890</div>
+                <div>
+                    <h3>Primeiros protótipos</h3>
+                    <p>Os primeiros conceitos de motos elétricas surgiram no final do século XIX e início do século XX. Baterias pesadas e tecnologia limitada impediram o sucesso comercial, mas já existiam protótipos funcionais nos Estados Unidos e Europa.</p>
+                </div>
+            </div>
+
+            <div class="timeline-item">
+                <div class="timeline-dot">1996</div>
+                <div>
+                    <h3>Primeira moto elétrica de produção em massa</h3>
+                    <p>A <strong>Peugeot Scoot'Elec</strong> foi lançada na França — considerada a primeira motocicleta elétrica fabricada em série no mundo. Era uma scooter com motor elétrico simples e autonomia modesta.</p>
+                </div>
+            </div>
+
+            <div class="timeline-item">
+                <div class="timeline-dot">2006</div>
+                <div>
+                    <h3>Vectrix VX-1</h3>
+                    <p>A americana Vectrix lançou a primeira moto elétrica de alto desempenho com tecnologia moderna. Foi um marco importante no renascimento das motos elétricas.</p>
+                </div>
+            </div>
+
+            <div class="timeline-item">
+                <div class="timeline-dot">2010–hoje</div>
+                <div>
+                    <h3>A explosão moderna</h3>
+                    <p>Marcas como Zero Motorcycles (2006), Harley-Davidson (LiveWire em 2019) e Energica revolucionaram o mercado. Hoje, as motos elétricas são mais rápidas, com maior autonomia e já estão à venda no Brasil (Watts, Voltz, Shineray, etc.).</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- TIPOS -->
+    <section id="tipos" class="types">
+        <h2>Quais são os tipos de motos elétricas?</h2>
+        <div class="grid">
+            <div class="card type-card">
+                <span class="icon">🛵</span>
+                <h3>Scooter / Ciclomotor</h3>
+                <p>Ideais para cidade. Leves, ágeis e com autonomia de 50–120 km. Velocidade máxima entre 60–100 km/h.</p>
+            </div>
+            <div class="card type-card">
+                <span class="icon">🏍️</span>
+                <h3>Street / Urbana</h3>
+                <p>Versáteis para uso diário. Equilíbrio perfeito entre conforto e desempenho.</p>
+            </div>
+            <div class="card type-card">
+                <span class="icon">🏎️</span>
+                <h3>Esportiva / Sport</h3>
+                <p>Alta performance. Aceleração brutal e top speed acima de 200 km/h.</p>
+            </div>
+            <div class="card type-card">
+                <span class="icon">🌲</span>
+                <h3>Off-road / Enduro / Motocross</h3>
+                <p>Para trilhas e terra. Leves e com suspensão reforçada.</p>
+            </div>
+            <div class="card type-card">
+                <span class="icon">🛤️</span>
+                <h3>Adventure / Touring</h3>
+                <p>Longas viagens. Maior autonomia e conforto para estrada.</p>
+            </div>
+            <div class="card type-card">
+                <span class="icon">🏍️‍♂️</span>
+                <h3>Cruiser / Custom</h3>
+                <p>Estilo clássico com torque instantâneo e pilotagem relaxada.</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- DESEMPENHO -->
+    <section id="desempenho">
+        <h2>Potência, Torque e Top Speed</h2>
+        <p style="text-align: center; max-width: 800px; margin: 0 auto 3rem; font-size: 1.3rem; opacity: 0.9;">
+            Diferente das motos a combustão, as elétricas entregam <strong>100% do torque instantaneamente</strong>. Aceleração de tirar o fôlego!
+        </p>
+
+        <table>
+            <thead>
+                <tr>
+                    <th>Modelo / Categoria</th>
+                    <th>Potência</th>
+                    <th>Torque</th>
+                    <th>Velocidade Máxima (Top Speed)</th>
+                </tr>
+            </thead>
+            <tbody>
+                <tr>
+                    <td><strong>Scooter urbana (ex: Watts W-Trail)</strong></td>
+                    <td>12 kW (pico) / ~16 cv</td>
+                    <td>380 Nm</td>
+                    <td>100 km/h</td>
+                </tr>
+                <tr>
+                    <td><strong>Zero SR/F (Sport)</strong></td>
+                    <td>82 kW / 110 cv</td>
+                    <td>190 Nm</td>
+                    <td>200 km/h (124 mph)</td>
+                </tr>
+                <tr>
+                    <td><strong>Harley-Davidson LiveWire</strong></td>
+                    <td>105 cv</td>
+                    <td>116 Nm</td>
+                    <td>177 km/h</td>
+                </tr>
+                <tr>
+                    <td><strong>Energica Experia (Touring)</strong></td>
+                    <td>75 kW / 102 cv</td>
+                    <td>115 Nm</td>
+                    <td>180 km/h</td>
+                </tr>
+                <tr>
+                    <td><strong>Lightning LS-218 (Hyperbike)</strong></td>
+                    <td>180 kW / 244 cv</td>
+                    <td>300 Nm+</td>
+                    <td>351 km/h (218 mph) — a mais rápida do mundo!</td>
+                </tr>
+            </tbody>
+        </table>
+
+        <p style="text-align: center; margin-top: 2rem; font-size: 1.1rem; opacity: 0.8;">
+            ✅ Vantagem elétrica: aceleração 0-100 km/h em menos de 3 segundos em muitos modelos.<br>
+            ✅ Manutenção quase zero (sem óleo, embreagem ou correia).
+        </p>
+    </section>
+
+    <!-- MODELOS POPULARES -->
+    <section id="modelos">
+        <h2>Modelos Populares em 2025/2026</h2>
+        <div class="models-grid">
+            
+            <!-- Zero SR/F -->
+            <div class="model">
+                <div class="model-header">ZERO SR/F</div>
+                <div class="model-body">
+                    <div class="spec">Potência <span class="spec-value">110 cv</span></div>
+                    <div class="spec">Top Speed <span class="spec-value">200 km/h</span></div>
+                    <div class="spec">Autonomia <span class="spec-value">até 290 km (cidade)</span></div>
+                    <div class="spec">Preço médio <span class="spec-value">R$ 120.000+</span></div>
+                    <p style="margin-top: 1rem; font-size: 0.95rem;">A referência mundial em motos elétricas. Tecnologia Cypher e recarga ultrarrápida.</p>
+                </div>
+            </div>
+
+            <!-- Harley LiveWire -->
+            <div class="model">
+                <div class="model-header">HARLEY-DAVIDSON LIVEWIRE</div>
+                <div class="model-body">
+                    <div class="spec">Potência <span class="spec-value">105 cv</span></div>
+                    <div class="spec">Top Speed <span class="spec-value">177 km/h</span></div>
+                    <div class="spec">Autonomia <span class="spec-value">até 230 km</span></div>
+                    <div class="spec">Preço médio <span class="spec-value">R$ 150.000+</span></div>
+                    <p style="margin-top: 1rem; font-size: 0.95rem;">O luxo elétrico da Harley. Design premium e som característico (artificial).</p>
+                </div>
+            </div>
+
+            <!-- Watts W-Trail (BR) -->
+            <div class="model">
+                <div class="model-header">WATTS W-TRAIL (BRASIL)</div>
+                <div class="model-body">
+                    <div class="spec">Potência <span class="spec-value">12 kW pico</span></div>
+                    <div class="spec">Top Speed <span class="spec-value">100 km/h</span></div>
+                    <div class="spec">Autonomia <span class="spec-value">até 100 km</span></div>
+                    <div class="spec">Preço médio <span class="spec-value">R$ 26.900</span></div>
+                    <p style="margin-top: 1rem; font-size: 0.95rem;">Modelo brasileiro acessível, ideal para trilha leve e uso urbano.</p>
+                </div>
+            </div>
+
+            <!-- Energica Experia -->
+            <div class="model">
+                <div class="model-header">ENERGICA EXPERIA</div>
+                <div class="model-body">
+                    <div class="spec">Potência <span class="spec-value">102 cv</span></div>
+                    <div class="spec">Top Speed <span class="spec-value">180 km/h</span></div>
+                    <div class="spec">Autonomia <span class="spec-value">até 420 km</span></div>
+                    <div class="spec">Preço médio <span class="spec-value">R$ 140.000+</span></div>
+                    <p style="margin-top: 1rem; font-size: 0.95rem;">Melhor autonomia do segmento touring.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- FOOTER / CONCLUSÃO -->
+    <footer>
+        <p><strong>O futuro das motos já chegou.</strong> Silenciosas, potentes, ecológicas e cheias de tecnologia.</p>
+        <p style="margin-top: 1rem; opacity: 0.7;">Desenvolvido com ❤️ para você • Código 100% HTML + CSS puro</p>
+        <p style="font-size: 0.9rem; margin-top: 2rem;">Fontes: dados de fabricantes e mercado 2025/2026</p>
+    </footer>
+
+</body>
+</html>
